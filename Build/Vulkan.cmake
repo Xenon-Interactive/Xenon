@@ -19,7 +19,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
         FetchContent_MakeAvailable(VULKAN_URL)
     endif()
     
-    set(ENV(VULKAN_SDK) "${VULKAN_ROOT}/x86_64")
+    set(ENV{VULKAN_SDK} "${VULKAN_ROOT}/x86_64")
     find_package(Vulkan REQUIRED)
     target_link_libraries(XenonSDK INTERFACE Vulkan::Vulkan)
 endif()
