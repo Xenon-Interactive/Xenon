@@ -34,7 +34,6 @@ else()
     target_compile_options(
         XenonSDK INTERFACE
         -pthread
-        -nologo
         -Werror
         -Wall
         -Wextra

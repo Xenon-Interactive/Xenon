@@ -183,8 +183,9 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Setup MSVC
-        run: ./MSVC.ps1
-        shell: powershell
+        uses: TheMrMilchmann/setup-msvc-dev@v4.1.1
+        with:
+          arch: x64
 
       - name: CMake MSVC debug configuration
         run: cmake -B Debug -S . -G Ninja -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Debug
