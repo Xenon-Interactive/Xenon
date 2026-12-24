@@ -1,1 +1,1 @@
-See [Xenon's website](https://salonsoro.github.io/Xenon).
+See [Xenon's website](https://xenon-interactive.github.io/Xenon/).
