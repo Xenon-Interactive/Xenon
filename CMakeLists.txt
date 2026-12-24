@@ -3,6 +3,9 @@
 cmake_minimum_required(VERSION 4.0 FATAL_ERROR)
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/Build")
 
+# Print the environment variables to a file so that Xenon can parse these
+include(Environment)
+
 # Set C++ extensions off and create a compile_commands.json file with its symlink target
 include(Extensions)
 

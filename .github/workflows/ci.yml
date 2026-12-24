@@ -21,7 +21,7 @@ jobs:
         shell: bash
 
       - name: CMake Clang debug configuration
-        run: /bin/zsh -i -c "cmake -B Debug -S . -G Ninja -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Debug -D CMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++ -D CMAKE_LINKER=/opt/homebrew/opt/lld/bin/lld"
+        run: /bin/zsh -i -c "cmake -B Debug -S . -G Ninja -D XENON_ENVIRONMENT=On -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Debug -D CMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++ -D CMAKE_LINKER=/opt/homebrew/opt/lld/bin/lld"
         shell: bash
 
       - name: Ninja Clang debug compilation
@@ -45,7 +45,7 @@ jobs:
         shell: bash
       
       - name: CMake Clang release configuration
-        run: /bin/zsh -i -c "cmake -B Release -S . -G Ninja -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Release -D CMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++ -D CMAKE_LINKER=/opt/homebrew/opt/lld/bin/lld"
+        run: /bin/zsh -i -c "cmake -B Release -S . -G Ninja -D XENON_ENVIRONMENT=On -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Release -D CMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++ -D CMAKE_LINKER=/opt/homebrew/opt/lld/bin/lld"
         shell: bash
 
       - name: Ninja Clang release compilation
@@ -128,7 +128,7 @@ jobs:
         shell: bash
 
       - name: CMake GCC debug configuration
-        run: cmake -B Debug -S . -G Ninja -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Debug -D XENON_CI=On
+        run: cmake -B Debug -S . -G Ninja -D XENON_ENVIRONMENT=On -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Debug -D XENON_CI=On
         shell: bash
 
       - name: Ninja GCC debug compilation
@@ -152,7 +152,7 @@ jobs:
         shell: bash
       
       - name: CMake GCC release configuration
-        run: cmake -B Release -S . -G Ninja -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Release -D XENON_CI=On
+        run: cmake -B Release -S . -G Ninja -D XENON_ENVIRONMENT=On -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Release -D XENON_CI=On
         shell: bash
 
       - name: Ninja GCC release compilation
@@ -188,7 +188,7 @@ jobs:
           arch: x64
 
       - name: CMake MSVC debug configuration
-        run: cmake -B Debug -S . -G Ninja -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Debug
+        run: cmake -B Debug -S . -G Ninja -D XENON_ENVIRONMENT=On -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Debug
         shell: powershell
 
       - name: Ninja MSVC debug compilation
@@ -212,7 +212,7 @@ jobs:
         shell: powershell
       
       - name: CMake MSVC release configuration
-        run: cmake -B Release -S . -G Ninja -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Release
+        run: cmake -B Release -S . -G Ninja -D XENON_ENVIRONMENT=On -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Release
         shell: powershell
 
       - name: Ninja MSVC release compilation
