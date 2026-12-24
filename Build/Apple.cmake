@@ -6,5 +6,5 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
     find_library(QUARTZCORE NAMES QuartzCore REQUIRED)
     find_library(METAL NAMES Metal REQUIRED)
 
-    target_link_libraries(XenonSDK INTERFACE FOUNDATION APPKIT QUARTZCORE METAL)
+    target_link_libraries(XenonSDK INTERFACE ${FOUNDATION} ${APPKIT} ${QUARTZCORE} ${METAL})
 endif()
