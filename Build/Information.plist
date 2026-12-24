@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+    <dict>
+        <key>NSHumanReadableCopyright</key>
+        <string>Copyright (c) 2027 Samuel Alonso Rodríguez. All rights reserved.</string>
+        <key>CFBundleIdentifier</key>
+        <string>com.company.app</string>
+        <key>CFBundleDevelopmentRegion</key>
+        <string>English</string>
+        <key>CFBundleExecutable</key>
+        <string>Xenon</string>
+        <key>CFBundleName</key>
+        <string>Xenon</string>
+        <key>CFBundleInfoDictionaryVersion</key>
+        <string>6.0</string>
+        <key>CFBundleLongVersionString</key>
+        <string>0.1.0</string>
+        <key>CFBundleShortVersionString</key>
+        <string>0.1.0</string>
+        <key>CFBundleVersion</key>
+        <string>0.1.0</string>
+        <key>CSResourcesFileMapped</key>
+        <true/>
+    </dict>
+</plist>

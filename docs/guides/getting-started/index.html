@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101820" />
+    <meta name="description" content="Set up a local Xenon development environment." />
+    <link rel="icon" type="image/png" href="../../xenon-mark.png" />
+    <title>Getting started · Xenon Documentation</title>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('xenon-theme');
+          const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = saved || preferred;
+        } catch {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="../../assets/index-JYDbLTrh.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-CfOuTs1-.css">
+  
+    <script src="../../mathjax-config.js"></script>
+    <script defer src="../../mathjax/tex-chtml.js"></script>
+  </head>
+  <body>
+    <div id="app"><div class="site-layout" data-current-slug="guides/getting-started">
+    
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <a class="brand" href="../../">
+        <img class="brand-mark" src="../../xenon-mark.png" alt="Xenon emblem" />
+        <span class="brand-copy"><span class="brand-name">Xenon</span><span class="brand-subtitle">Engine documentation</span></span>
+      </a>
+      <div class="search-box">
+        <label class="search-field" for="doc-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <input id="doc-search" type="search" placeholder="Search documentation" autocomplete="off" spellcheck="false" aria-label="Search documentation" />
+          <kbd>/</kbd>
+        </label>
+        <div class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <nav class="sidebar-nav">
+    <section class="nav-section">
+      <h2 class="nav-section-title">Start here</h2>
+      <div class="nav-links">
+        <a class="nav-link" href="../../">Xenon Engine</a>
+      </div>
+    </section>
+    <section class="nav-section">
+      <h2 class="nav-section-title">Architecture</h2>
+      <div class="nav-links">
+        <a class="nav-link" href="../../architecture/overview/">Architecture overview</a>
+      </div>
+    </section>
+    <section class="nav-section">
+      <h2 class="nav-section-title">Guides</h2>
+      <div class="nav-links">
+        <a class="nav-link" href="../../guides/getting-started/" aria-current="page">Getting started</a><a class="nav-link" href="../../guides/build-system/">Build system</a>
+      </div>
+    </section></nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-footer"><strong>Xenon Engine</strong><br />0.1.0</div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <div class="content-wrap">
+      <header class="topbar">
+        <div class="breadcrumbs-wrap">
+          <button class="icon-button sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Xenon Docs</a><span class="breadcrumb-separator" aria-hidden="true">/</span><span class="breadcrumb-parent">Guides</span><span class="breadcrumb-separator" aria-hidden="true">/</span><span class="breadcrumb-current">Getting started</span></nav>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme"></button>
+        </div>
+      </header>
+      <div class="page-layout">
+        <main>
+          <article class="doc-content"><h1 id="getting-started">Getting started<a class="header-anchor" href="#getting-started" aria-label="Link to section">§</a></h1>
+<p>This page is a starting point for documenting how to obtain, configure, and build Xenon.</p>
+<h2 id="requirements">Requirements<a class="header-anchor" href="#requirements" aria-label="Link to section">§</a></h2>
+<p>Install the tools required by the platform and renderer you intend to use. The exact toolchain can vary by target operating system.</p>
+<h2 id="configure-the-project">Configure the project<a class="header-anchor" href="#configure-the-project" aria-label="Link to section">§</a></h2>
+<p>From the repository root, configure a development build with CMake. For example:</p>
+<div class="code-frame"><button class="copy-code" type="button">Copy</button><pre><code class="language-powershell">cmake <span class="hljs-literal">-S</span> . <span class="hljs-literal">-B</span> Debug <span class="hljs-literal">-G</span> Ninja <span class="hljs-literal">-DCMAKE_BUILD_TYPE</span>=Debug
+cmake <span class="hljs-literal">--build</span> Debug
+</code></pre></div>
+<p>The commands above are only an example; use the build scripts and presets supplied by the Xenon repository when they provide platform-specific setup.</p>
+<h2 id="continue-reading">Continue reading<a class="header-anchor" href="#continue-reading" aria-label="Link to section">§</a></h2>
+<ul>
+<li><a href="../../guides/build-system/">Build system</a></li>
+<li><a href="../../architecture/overview/">Architecture overview</a></li>
+</ul>
+</article>
+          <footer class="doc-footer"><span>© 2026 Xenon</span><a href="../../">Back to documentation home ↑</a></footer>
+        </main>
+        
+    <aside class="page-toc" aria-label="On this page">
+      <h2 class="page-toc-title">On this page</h2>
+      <ul><li data-level="2"><a href="#requirements">Requirements</a></li><li data-level="2"><a href="#configure-the-project">Configure the project</a></li><li data-level="2"><a href="#continue-reading">Continue reading</a></li></ul>
+    </aside>
+      </div>
+    </div>
+  </div>
+  <script id="xenon-search-index" type="application/json">[{"title":"Xenon Engine","slug":"","section":"Start here","text":"Xenon Engine Welcome to the Xenon documentation. This site is the home for the engine's architecture, build instructions, graphics systems, and development notes. Xenon is a C++ engine project. These pages are written in Markdown and compiled into a self-contained static website. Documentation at a glance - — prepare your environment and configure a build. - — understand the CMake-based project layout. - — explore the high-level engine structure. Mathematical notation Inline formulas are supported, for example E = mc^2 or alpha + beta = gamma . Display formulas are supported too: mathbf{p}(t) = mathbf{p} 0 + mathbf{v}t + frac{1}{2} mathbf{a}t^2 MathJax is bundled locally with the generated site. Visitors do not need a CDN connection to typeset formulas. Note: These pages are starter examples. Replace or extend the Markdown files in with your own Xenon documentation."},{"title":"Architecture overview","slug":"architecture/overview","section":"Architecture","text":"Architecture overview Document the major runtime layers here. A useful starting point is to describe ownership boundaries and the dependencies between subsystems. Core principles 1. Keep platform-specific code behind well-defined interfaces. 2. Make ownership and lifetime rules explicit. 3. Keep the public SDK surface smaller than the internal implementation. 4. Prefer predictable build and runtime behaviour. A simple model The following expression is an example of a vector magnitude calculation that MathJax can render: lVert mathbf{v} rVert = sqrt{v x^2 + v y^2 + v z^2} Add more pages Create a Markdown file anywhere under . The directory structure becomes the default URL slug unless you override it in the frontmatter."},{"title":"Getting started","slug":"guides/getting-started","section":"Guides","text":"Getting started This page is a starting point for documenting how to obtain, configure, and build Xenon. Requirements Install the tools required by the platform and renderer you intend to use. The exact toolchain can vary by target operating system. Configure the project From the repository root, configure a development build with CMake. For example: The commands above are only an example; use the build scripts and presets supplied by the Xenon repository when they provide platform-specific setup. Continue reading - -"},{"title":"Build system","slug":"guides/build-system","section":"Guides","text":"Build system Xenon uses CMake to describe targets, platform configuration, compiler options, and third-party dependencies. Configuration and generation CMake configuration evaluates the project files and generates the native build system. A Ninja-based development build can be configured with: Build the configured tree with: Platform selection Platform-specific sources and libraries should be selected using CMake's target model. Prefer target-scoped commands such as , , and over global flags. Related page See for a basic workflow."}]</script></div>
+  </body>
+</html>

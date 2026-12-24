@@ -1,0 +1,235 @@
+name: Workflows
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  macOS:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7.0.1
+
+      - name: Install LLVM
+        run: /bin/zsh -i -c "brew install llvm"
+        shell: bash
+      
+      - name: Install LLD
+        run: /bin/zsh -i -c "brew install lld"
+        shell: bash
+
+      - name: CMake Clang debug configuration
+        run: /bin/zsh -i -c "cmake -B Debug -S . -G Ninja -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Debug -D CMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++ -D CMAKE_LINKER=/opt/homebrew/opt/lld/bin/lld"
+        shell: bash
+
+      - name: Ninja Clang debug compilation
+        run: /bin/zsh -i -c "ninja -C Debug"
+        shell: bash
+
+      - name: Ninja Clang debug resources
+        run: /bin/zsh -i -c "ninja resources -C Debug"
+        shell: bash
+
+      - name: Ninja Clang debug dependencies
+        run: /bin/zsh -i -c "ninja dependencies -C Debug"
+        shell: bash
+
+      - name: Ninja Clang debug tests
+        run: /bin/zsh -i -c "ninja tests -C Debug"
+        shell: bash
+
+      - name: Ninja Clang debug benchmarks
+        run: /bin/zsh -i -c "ninja benchmarks -C Debug"
+        shell: bash
+      
+      - name: CMake Clang release configuration
+        run: /bin/zsh -i -c "cmake -B Release -S . -G Ninja -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Release -D CMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++ -D CMAKE_LINKER=/opt/homebrew/opt/lld/bin/lld"
+        shell: bash
+
+      - name: Ninja Clang release compilation
+        run: /bin/zsh -i -c "ninja -C Release"
+        shell: bash
+
+      - name: Ninja Clang release resources
+        run: /bin/zsh -i -c "ninja resources -C Release"
+        shell: bash
+
+      - name: Ninja Clang release dependencies
+        run: /bin/zsh -i -c "ninja dependencies -C Release"
+        shell: bash
+
+      - name: Ninja Clang release tests
+        run: /bin/zsh -i -c "ninja tests -C Release"
+        shell: bash
+
+      - name: Ninja Clang release benchmarks
+        run: /bin/zsh -i -c "ninja benchmarks -C Release"
+        shell: bash
+  
+  Linux:
+    runs-on: ubuntu-latest
+
+    container:
+      image: archlinux:latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7.0.1
+
+      - name: Initialize key
+        run: |
+          pacman-key --init
+          pacman-key --populate archlinux
+        shell: bash
+
+      - name: Update system
+        run: pacman -Syu --noconfirm
+        shell: bash
+
+      - name: Install base
+        run: pacman -S --noconfirm base-devel
+        shell: bash
+
+      - name: Install Vulkan
+        run: pacman -S --noconfirm vulkan-icd-loader
+        shell: bash
+
+      - name: Install Wayland
+        run: pacman -S --noconfirm wayland-protocols
+        shell: bash
+
+      - name: Install Weston
+        run: pacman -S --noconfirm weston
+        shell: bash
+
+      - name: Install CMake
+        run: pacman -S --noconfirm cmake
+        shell: bash
+
+      - name: Install Ninja
+        run: pacman -S --noconfirm ninja
+        shell: bash
+
+      - name: Run Wayland
+        run: |
+          export XDG_RUNTIME_DIR=/tmp/xdg-runtime
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          nohup weston --backend=headless-backend.so --idle-time=0 --socket=wayland-0 > /tmp/weston.log 2>&1 &
+          timeout 10 bash -c '
+            while [ ! -S "$XDG_RUNTIME_DIR/wayland-0" ]; do
+              sleep 0.1
+            done
+          '
+          echo "XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" >> "$GITHUB_ENV"
+          echo "WAYLAND_DISPLAY=wayland-0" >> "$GITHUB_ENV"
+        shell: bash
+
+      - name: CMake GCC debug configuration
+        run: cmake -B Debug -S . -G Ninja -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Debug -D XENON_CI=On
+        shell: bash
+
+      - name: Ninja GCC debug compilation
+        run: ninja -C Debug
+        shell: bash
+
+      - name: Ninja GCC debug resources
+        run: ninja resources -C Debug
+        shell: bash
+
+      - name: Ninja GCC debug dependencies
+        run: ninja dependencies -C Debug
+        shell: bash
+
+      - name: Ninja GCC debug tests
+        run: ninja tests -C Debug
+        shell: bash
+
+      - name: Ninja GCC debug benchmarks
+        run: ninja benchmarks -C Debug
+        shell: bash
+      
+      - name: CMake GCC release configuration
+        run: cmake -B Release -S . -G Ninja -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Release -D XENON_CI=On
+        shell: bash
+
+      - name: Ninja GCC release compilation
+        run: ninja -C Release
+        shell: bash
+
+      - name: Ninja GCC release resources
+        run: ninja resources -C Release
+        shell: bash
+
+      - name: Ninja GCC release dependencies
+        run: ninja dependencies -C Release
+        shell: bash
+
+      - name: Ninja GCC release tests
+        run: ninja tests -C Release
+        shell: bash
+
+      - name: Ninja GCC release benchmarks
+        run: ninja benchmarks -C Release
+        shell: bash
+
+  Windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup MSVC
+        run: ./MSVC.ps1
+        shell: powershell
+
+      - name: CMake MSVC debug configuration
+        run: cmake -B Debug -S . -G Ninja -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Debug
+        shell: powershell
+
+      - name: Ninja MSVC debug compilation
+        run: ninja -C Debug
+        shell: powershell
+
+      - name: Ninja MSVC debug resources
+        run: ninja resources -C Debug
+        shell: powershell
+
+      - name: Ninja MSVC debug dependencies
+        run: ninja dependencies -C Debug
+        shell: powershell
+
+      - name: Ninja MSVC debug tests
+        run: ninja tests -C Debug
+        shell: powershell
+
+      - name: Ninja MSVC debug benchmarks
+        run: ninja benchmarks -C Debug
+        shell: powershell
+      
+      - name: CMake MSVC release configuration
+        run: cmake -B Release -S . -G Ninja -D BUILD_EDITOR=On -D BUILD_TESTING=On -D BUILD_BENCHMARKING=On -D CMAKE_BUILD_TYPE=Release
+        shell: powershell
+
+      - name: Ninja MSVC release compilation
+        run: ninja -C Release
+        shell: powershell
+
+      - name: Ninja MSVC release resources
+        run: ninja resources -C Release
+        shell: powershell
+
+      - name: Ninja MSVC release dependencies
+        run: ninja dependencies -C Release
+        shell: powershell
+
+      - name: Ninja MSVC release tests
+        run: ninja tests -C Release
+        shell: powershell
+
+      - name: Ninja MSVC release benchmarks
+        run: ninja benchmarks -C Release
+        shell: powershell
