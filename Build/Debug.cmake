@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Samuel Alonso Rodríguez. All rights reserved.
+# Copyright (c) 2027 Xenon Interactive. All rights reserved.
 
 target_compile_definitions(XenonSDK INTERFACE $<$<CONFIG:Debug>:xenon_debug=1>)
 

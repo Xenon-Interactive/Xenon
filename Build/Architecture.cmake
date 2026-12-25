@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Samuel Alonso Rodríguez. All rights reserved.
+# Copyright (c) 2027 Xenon Interactive. All rights reserved.
 
 string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" _xenon_processor)
 string(STRIP "${_xenon_processor}" _xenon_processor)

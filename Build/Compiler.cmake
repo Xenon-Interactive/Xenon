@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Samuel Alonso Rodríguez. All rights reserved.
+# Copyright (c) 2027 Xenon Interactive. All rights reserved.
 
 if(MSVC)
     target_compile_definitions(XenonSDK INTERFACE _HAS_EXCEPTIONS=0)

@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Samuel Alonso Rodríguez. All rights reserved.
+# Copyright (c) 2027 Xenon Interactive. All rights reserved.
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     set(VULKAN_PATH "${CMAKE_CURRENT_SOURCE_DIR}/ThirdParty/Vulkan")

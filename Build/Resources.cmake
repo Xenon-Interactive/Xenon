@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Samuel Alonso Rodríguez. All rights reserved.
+# Copyright (c) 2027 Xenon Interactive. All rights reserved.
 
 set(XENON_RESOURCE_COMMON_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Resource/Common")
 

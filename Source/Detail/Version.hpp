@@ -1,4 +1,4 @@
-// Copyright (c) 2027 Samuel Alonso Rodríguez. All rights reserved.
+// Copyright (c) 2027 Xenon Interactive. All rights reserved.
 #ifndef xenon_header_guard_detail_version
 #define xenon_header_guard_detail_version
 

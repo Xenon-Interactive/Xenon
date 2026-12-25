@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Samuel Alonso Rodríguez. All rights reserved.
+# Copyright (c) 2027 Xenon Interactive. All rights reserved.
 
 if(MSVC)
     target_link_options(XenonSDK INTERFACE $<$<CONFIG:Release>:/LTCG /OPT:REF,ICF,LBR>)

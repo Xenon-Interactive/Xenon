@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Samuel Alonso Rodríguez. All rights reserved.
+# Copyright (c) 2027 Xenon Interactive. All rights reserved.
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
     target_compile_definitions(XenonSDK INTERFACE WIN32_LEAN_AND_MEAN=1 xenon_windows=1)

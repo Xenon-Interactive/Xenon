@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Samuel Alonso Rodríguez. All rights reserved.
+# Copyright (c) 2027 Xenon Interactive. All rights reserved.
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS On)
 set(CMAKE_CXX_EXTENSIONS Off)

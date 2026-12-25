@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101820" />
+    <meta name="description" content="High-level overview of Xenon&#39;s editor." />
+    <link rel="icon" type="image/png" href="../../xenon-mark.png" />
+    <title>Editor overview · Xenon Documentation</title>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('xenon-theme');
+          const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = saved || preferred;
+        } catch {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="../../assets/index-C-OmykGo.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-Bvj28YKw.css">
+  
+    <script src="../../mathjax-config.js"></script>
+    <script defer src="../../mathjax/tex-chtml.js"></script>
+  </head>
+  <body>
+    <div id="app"><div class="site-layout" data-current-slug="editor/overview">
+    
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <a class="brand" href="../../">
+        <img class="brand-mark" src="../../xenon-mark.png" alt="Xenon emblem" />
+        <span class="brand-copy"><span class="brand-name">Xenon</span><span class="brand-subtitle">Engine documentation</span></span>
+      </a>
+      <div class="search-box">
+        <label class="search-field" for="doc-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <input id="doc-search" type="search" placeholder="Search documentation" autocomplete="off" spellcheck="false" aria-label="Search documentation" />
+          <kbd>/</kbd>
+        </label>
+        <div class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <nav class="sidebar-nav">
+    <section class="nav-section">
+      <h2 class="nav-section-title">Start here</h2>
+      <div class="nav-links">
+        <a class="nav-link" href="../../">Xenon Engine</a>
+      </div>
+    </section>
+    <section class="nav-section">
+      <h2 class="nav-section-title">Editor</h2>
+      <div class="nav-links">
+        <a class="nav-link" href="../../editor/overview/" aria-current="page">Editor overview</a>
+      </div>
+    </section>
+    <section class="nav-section">
+      <h2 class="nav-section-title">Guides</h2>
+      <div class="nav-links">
+        <a class="nav-link" href="../../guides/getting-started/">Getting started</a><a class="nav-link" href="../../guides/build-system/">Build system</a>
+      </div>
+    </section>
+    <section class="nav-section api-nav-section">
+      <h2 class="nav-section-title">API Reference</h2>
+      <div class="api-nav"><div class="api-nav-node"><a class="api-nav-link" href="../../api/"><span class="api-nav-section-mark" aria-hidden="true">▸</span><span>API Reference</span></a></div></div>
+    </section></nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-footer"><strong>Xenon</strong><br />0.1.0</div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <div class="content-wrap">
+      <header class="topbar">
+        <div class="breadcrumbs-wrap">
+          <button class="icon-button sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Xenon Docs</a><span class="breadcrumb-separator" aria-hidden="true">/</span><span class="breadcrumb-parent">Editor</span><span class="breadcrumb-separator" aria-hidden="true">/</span><span class="breadcrumb-current">Editor overview</span></nav>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme"></button>
+        </div>
+      </header>
+      <div class="page-layout">
+        <main>
+          <article class="doc-content"><h1 id="editor-overview">Editor overview<a class="header-anchor" href="#editor-overview" aria-label="Link to section">§</a></h1>
+<p>The editor is under construction. Come back later or explore the <a href="api/index.md">C++26 API</a> reference.</p>
+</article>
+          <footer class="doc-footer"><span>© 2026 Xenon Interactive</span><a href="../../">Back to documentation home ↑</a></footer>
+        </main>
+        
+      </div>
+    </div>
+  </div>
+  <script id="xenon-search-index" type="application/json">[{"title":"Xenon Engine","slug":"","section":"Start here","text":"Welcome to the Xenon documentation! Xenon Xenon is a next-generation game engine built with C++26 , designed to provide a high-performance, modern foundation for real-time graphics and interactive applications. Developed by Xenon Interactive , the engine aims to combine low-level control with a flexible, modular architecture, giving developers the tools to build sophisticated real-time experiences while keeping performance and maintainability at the forefront. Philosophy Xenon is built around three core principles: - Safety - Memory safety, type safety, and well-defined behavior are enforced at compile-time through novel safety mechanisms and careful API design. Undefined behavior is considered a defect, never an acceptable engineering trade-off. - Performance — Efficient use of modern C++ and native platform capabilities, with a strong focus on performance and resource management. - Flexibility — A modular architecture designed to evolve alongside different projects, platforms, and development requirements. - Modern technology — Leveraging contemporary graphics APIs and platform-specific technologies to provide a foundation for modern real-time applications. Cross-platform by design Xenon is designed with multiple desktop platforms in mind, with dedicated platform integrations for: - Windows — Direct3D 12 and the DirectX Shader Compiler. - macOS — Metal and native Apple frameworks. - Linux — Vulkan and Wayland. Each platform has its own integration layer while sharing the engine's core architecture. Vision Xenon aims to be more than a collection of rendering and utility systems. It is an evolving foundation for building real-time interactive experiences, designed with safety, performance, scalability, extensibility, and developer experience in mind. Our goal is to push the boundaries of what a modern C++ game engine can offer. Dollar sign in identifiers When using DSLs that heavily depend on macros, code commonly gets polluted with uppercase identifiers and prefixes, making it harder to distinguish regular identifiers \u0026 constructs from DSL-specific syntax. Xenon uses the dollar sign ( ) as a dedicated prefix for its macros, taking advantage of its ability to provide a visually distinct identifier namespace. This approach offers several advantages: - Improved readability : DSL invocations become immediately recognizable, allowing developers to distinguish them from ordinary functions, types, and other language constructs at a glance. - Reduced visual noise : By avoiding uppercase identifiers and verbose prefixes, Xenon maintains a consistent naming style throughout its interfaces and implementations. - Reduced name collisions : Using a distinct identifier namespace makes accidental collisions between macro names and ordinary C++ identifiers less likely. The dollar sign is particularly suitable for this purpose because it is concise, visually distinctive, and already widely supported in identifiers by major C++ implementations. Furthermore, since macro identifiers are eliminated during preprocessing, their use of does not generally introduce the same linker and target-toolchain concerns that may arise from identifiers surviving into generated object code. Ultimately, this convention provides Xenon with a dedicated, easily recognizable namespace for its macros, reducing naming conflicts and visual ambiguity while preserving the readability and consistency expected from modern C++ code. See for more info. Contents This site is the home for the: - guide, a pre-requisite to build Xenon. - guide. - . - reference."},{"title":"API Reference","slug":"api","section":"API Reference","text":"API Reference The API reference documents the public C++ inteface of Xenon. Browse by subsystem, or use the search field to find a class, function, concept, macro, enumeration, or other documented entity. Each API entity has its own page. Its declaration, namespace, source location, template parameters, relationships, and examples are described on each entity's section."},{"title":"Editor overview","slug":"editor/overview","section":"Editor","text":"Editor overview The editor is under construction. Come back later or explore the reference."},{"title":"Getting started","slug":"guides/getting-started","section":"Guides","text":"Getting started This page is a guide to document the requirements of Xenon. The required software must be integrated at the PATH environment variable. Read and respect the respective licenses of the installed third-party software. General requirements These are general requirements not tied to any specific system. You must acquire those independently: - A 64-bit computer: Xenon assumes the memory model, CPU architecture, and underlying system, support 64-bits. - One of the following CPU architectures: 1. AARCH64. 2. AMD64. - One of the following operating systems: 1. Darwin (macOS) 27.0+. 2. Linux 7.0+. 3. Windows 11+. - Git: this is required to acquire Xenon's source code. - CMake 4.0+: this is required to build Xenon. - Ninja 1.13+: this is also required to build Xenon. - A compiler capable of compiling C++26 code. One of the following is recommended: 1. GCC 17+. 2. Clang 24+. 3. MSVC 19.53+. Linux requirements These are the requirements tied to the Linux operating system: - A GPU capable of running Vulkan 1.4+. - The Vulkan 1.4+ loader. - A running wayland compositor. - PkgConfig 3.0+. - Wayland client. Windows requirements These are the requirements tied to the Windows operating system: - A GPU capable of running Agility SDK's D3D12 1.621+. - Windows SDK 10.0.28000+. - NuGet. Darwin requirements These are the requirements tied to the Darwin operating system: - A GPU capable of running Metal 4.1+. - XCode 27.3+. Continue reading ."},{"title":"Build system","slug":"guides/build-system","section":"Guides","text":"Build system Xenon uses CMake and Ninja to build Xenon and describe targets that will handle tests, benchmarks, resources, and dependencies. Xenon supports multi-configuration builds. Xenon only supports debug and release build types. If you're compiling using MSVC, and you're not using the built-in VS cmd prompt, it is recommended to first run placed at the root folder in the same Powershell session, to make MSVC discoverable to CMake. The usage is the following: Configuration and generation First, download Xenon with the following: Once you're within Xenon's root folder, this is the most basic configuration to build Xenon: Symbolic link Xenon will generate a symlink to the latest compile commands.json given by CMake, and place it at the Xenon's root folder. This is because in code editors and IDEs, usually detects compile commands.json at the root folder of the workspace. To do this, run the following: Environment Xenon will optionally generate a file with all the environment variables available at the moment of building, of the current user. The purpose is to enable compile-time parsing of environment variables, which is required for certain opt-in functionalities of the C++26 API reference. For safety reasons, this generation must always be a explicit opt-in. The generated file is placed at . To enable this, define to , as in: Editor Xenon allows the customization and building of the Editor's source code. That code is contained within the folder. To enable the compilation of the editor, define to , as in: Dependencies Xenon requires some minimal third-party dependencies. To link and handle these dependencies, you need to target , as in: Resources Xenon handles the resources for you. The folder is organized in the following way: - : the resources placed here will be included in the binary's for any operating system. - : the resources placed here will be included in the binary's when targeting the Linux operating system. - : the resources placed here will be included in the binary's when targeting the Darwin operating system. - : the resources placed here will be included in the binary's when targeting the Windows operating system. Xenon also handles shaders as if they were resources. This is because shaders will be compiled at the startup of the application or during the runtime, to benefit from the target's GPU capabilities. The folder is organized in the following way: - : the GLSL shaders placed here will be included in the binary's when targeting the Linux operating system. - : the HLSL shaders placed here will be included in the binary's when targeting the Windows operating system. - : the MSL shaders placed here will be included in the binary's when targeting the Darwin operating system. The folder should not contain directories named as or . To handle these resources, you need to target , as in: Benchmarking Xenon will handle the benchmarking of the relevant features for you. Benchmarking is build-type-sensitive, meaning it will optimize differently depending on the build type mode (debug or release). To enable benchmarking, you have to define as and target , as in: Testing Xenon will handle the testing of the relevant features for you. To enable benchmarking, you have to define as and target , as in: A complete example To have a full build with all the configurations and targets enabled, do the following: Related page See for a list of the pre-requirements. Continue reading . reference."}]</script></div>
+  </body>
+</html>

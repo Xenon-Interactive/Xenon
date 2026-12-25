@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Samuel Alonso Rodríguez. All rights reserved.
+# Copyright (c) 2027 Xenon Interactive. All rights reserved.
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
     find_program(NUGET_EXECUTABLE NAMES nuget.exe nuget REQUIRED)

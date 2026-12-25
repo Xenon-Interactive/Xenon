@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Samuel Alonso Rodríguez. All rights reserved.
+# Copyright (c) 2027 Xenon Interactive. All rights reserved.
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
     nuget_install("Microsoft.Direct3D.D3D12" "1.621.0" AGILITY_ROOT)
