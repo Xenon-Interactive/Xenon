@@ -2,7 +2,7 @@
 #ifndef xenon_header_guard_detail_structural_string
 #define xenon_header_guard_detail_structural_string
 
-#include<cstddef>
+#include <cstddef>
 
 namespace Xenon::Detail
 {

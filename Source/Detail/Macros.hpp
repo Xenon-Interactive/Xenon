@@ -33,7 +33,7 @@ __pragma(warning(disable : 4459))
 __pragma(warning(pop))
 
 #define xenon_function_name_private_and_secret_do_not_use \
-::Xenon::Detail::StructuralString<__FUNCSIG__>{}
+::Xenon::Detail::StructuralString{__FUNCSIG__}
 
 #define xenon_unreliable_push_private_and_secret_do_not_use \
 xenon_shadow_push_private_and_secret_do_not_use
@@ -51,7 +51,7 @@ _Pragma("GCC diagnostic ignored \"-Wshadow\"")
 _Pragma("GCC diagnostic pop")
 
 #define xenon_function_name_private_and_secret_do_not_use \
-::Xenon::Detail::StructuralString<__PRETTY_FUNCTION__>{}
+::Xenon::Detail::StructuralString{__PRETTY_FUNCTION__}
 
 #define xenon_unreliable_push_private_and_secret_do_not_use
 

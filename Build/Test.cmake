@@ -93,4 +93,4 @@ function(xenon_test TEST_SOURCE BUNDLE)
 endfunction()
 
 # the tests
-xenon_test("${XENON_TEST}/Core/Safety.cpp")
+xenon_test("${XENON_TEST}/Core/Safety.cpp" Off)
