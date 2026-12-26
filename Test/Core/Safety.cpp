@@ -1,6 +1,10 @@
 // Copyright (c) 2027 Xenon Interactive. All rights reserved.
 #include "Core/Safety.hpp"
 
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic ignored "-Wshadow"
+#endif
+
 // basic usages
 
 static_assert($safety, "we're in the implicitly safe context");
